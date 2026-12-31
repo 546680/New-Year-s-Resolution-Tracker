@@ -9,12 +9,14 @@ from datetime import date, timedelta
 
 from data import CHECKINS, GOALS, RAW_LOG, TODAY
 
-
 # -------- Level 1 --------
 # How many different days have a check in for this resolution.
 def days_done(checkins, resolution):
-    return None
-
+    unique_days = set()
+    for checkin_date, checkin_res in checkins:
+        if checkin_res == resolution:
+            unique_days.add(checkin_date)
+    return len(unique_days)
 
 # -------- Level 2 --------
 # (longest, current) streak of days in a row. A missed day breaks it.
